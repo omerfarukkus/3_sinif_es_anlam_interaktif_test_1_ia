@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Sınıf Eş Anlamlı Kelimeler Testi</title>
+
+<!-- React ve ReactDOM Kütüphaneleri -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+<!-- JSX Derleyicisi (Babel) -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Tailwind CSS (Tasarım için) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Quicksand Fontu -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body { font-family: 'Quicksand', sans-serif; }
+
+.shake-animation {
+animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+10%, 90% { transform: translate3d(-1px, 0, 0); }
+20%, 80% { transform: translate3d(2px, 0, 0); }
+30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+</style>
+</head>
+<body class="bg-[#345d48]">
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+// İkon Bileşenleri (SVG)
+const Heart = ({ fill, className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={fill || "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+);
+const Trophy = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+);
+const Frown = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+);
+const CheckCircle = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+);
+const XCircle = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+);
+const RefreshCw = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+);
+const HelpCircle = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+);
+const FileText = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+);
+const LinkIcon = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+);
+const Search = ({ className }) => (
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+);
+
+function SynonymQuiz() {
+const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+const [lives, setLives] = useState(4);
+const [gameState, setGameState] = useState('playing'); 
+const [feedback, setFeedback] = useState(null); 
+const [shuffledOptions, setShuffledOptions] = useState([]);
+const [stats, setStats] = useState({ correct: 0, wrong: 0 });
+
+const questions = [
+{
+id: 1,
+type: 'sentence-replace',
+sentence: "Dedem kendisini çok",
+highlight: "sıhhatli",
+suffix: "hissediyor.",
+question: "Renkli kelimenin eş anlamlısı hangisidir?",
+options: ["Sağlıklı", "Mutlu", "Yaşlı"],
+correct: "Sağlıklı"
+},
+{
+id: 2,
+type: 'pair-match',
+question: "Hangi seçenekteki kelimeler eş anlamlıdır?",
+options: ["Siyah - Kara", "Aşağı - Yukarı", "Gel - Git"],
+correct: "Siyah - Kara"
+},
+{
+id: 3,
+type: 'direct',
+mainWord: "Hediye",
+question: "Yukarıdaki kelimenin eş anlamlısı nedir?",
+options: ["Ödül", "Armağan", "Oyuncak"],
+correct: "Armağan"
+},
+{
+id: 4,
+type: 'find-in-sentence',
+targetWord: "Yıl",
+question: "\"Yıl\" kelimesinin eş anlamlısı hangi cümlede vardır?",
+options: [
+"Bu sene çok çalıştım.",
+"Yarın tatile gideceğiz.",
+"Saat üçte buluşalım."
+],
+correct: "Bu sene çok çalıştım."
+},
+{
+id: 5,
+type: 'sentence-replace',
+sentence: "Öğretmen zor bir",
+highlight: "sual",
+suffix: "sordu.",
+question: "Renkli kelimenin eş anlamlısı hangisidir?",
+options: ["Cevap", "Söz", "Soru"],
+correct: "Soru"
+},
+{
+id: 6,
+type: 'pair-match',
+question: "Aşağıdaki eşleştirmelerden hangisi doğrudur?",
+options: ["Muallim - Öğretmen", "Beyaz - Siyah", "Zengin - Fakir"],
+correct: "Muallim - Öğretmen"
+},
+{
+id: 7,
+type: 'direct',
+mainWord: "Rüya",
+question: "Yukarıdaki kelimenin eş anlamlısı nedir?",
+options: ["Hayal", "Düş", "Masal"],
+correct: "Düş"
+},
+{
+id: 8,
+type: 'find-in-sentence',
+targetWord: "Konuk",
+question: "\"Konuk\" kelimesinin eş anlamlısı hangi cümlede geçmektedir?",
+options: [
+"Akşam misafirlerimiz gelecek.",
+"Komşularla çay içtik.",
+"Arkadaşım bize geldi."
+],
+correct: "Akşam misafirlerimiz gelecek."
+},
+{
+id: 9,
+type: 'sentence-replace',
+sentence: "Atatürk",
+highlight: "yüreğimde",
+suffix: "yaşıyor.",
+question: "Renkli kelimenin eş anlamlısı hangisidir?",
+options: ["Aklımda", "Bedenimde", "Kalbimde"],
+correct: "Kalbimde"
+},
+{
+id: 10,
+type: 'pair-match',
+question: "Hangi seçenekte eş anlamlı kelimeler verilmiştir?",
+options: ["Vakit - Zaman", "Az - Çok", "İyi - Kötü"],
+correct: "Vakit - Zaman"
+},
+{
+id: 11,
+type: 'direct',
+mainWord: "Önder",
+question: "Yukarıdaki kelimenin eş anlamlısı nedir?",
+options: ["Başkan", "Müdür", "Lider"],
+correct: "Lider"
+},
+{
+id: 12,
+type: 'sentence-replace',
+sentence: "Kardeşim",
+highlight: "okula",
+suffix: "başladı.",
+question: "Renkli kelimenin eş anlamlısı hangisidir?",
+options: ["Kursa", "Mektebe", "Sınıfa"],
+correct: "Mektebe"
+}
+];
+
+useEffect(() => {
+if (currentQuestionIndex < questions.length) {
+setShuffledOptions(questions[currentQuestionIndex].options);
+}
+}, [currentQuestionIndex]);
+
+const handleAnswer = (selectedOption) => {
+if (feedback) return;
+
+const currentQuestion = questions[currentQuestionIndex];
+const isCorrect = selectedOption === currentQuestion.correct;
+
+setStats(prev => ({
+correct: isCorrect ? prev.correct + 1 : prev.correct,
+wrong: !isCorrect ? prev.wrong + 1 : prev.wrong
+}));
+
+if (isCorrect) {
+setFeedback('correct');
+} else {
+setFeedback('wrong');
+setLives(prev => prev - 1);
+}
+
+setTimeout(() => {
+const nextLives = isCorrect ? lives : lives - 1;
+
+if (nextLives === 0) {
+setGameState('lost');
+} else if (currentQuestionIndex + 1 < questions.length) {
+setCurrentQuestionIndex(prev => prev + 1);
+setFeedback(null);
+} else {
+setGameState('won');
+}
+}, 1200);
+};
+
+const restartGame = () => {
+setCurrentQuestionIndex(0);
+setLives(4);
+setGameState('playing');
+setFeedback(null);
+setStats({ correct: 0, wrong: 0 });
+};
+
+const getButtonColor = (index) => {
+switch(index) {
+case 0: return 'bg-[#ef7b7b] border-[#d65a5a] text-white'; 
+case 1: return 'bg-[#6cbbf7] border-[#4fa3e3] text-white'; 
+case 2: return 'bg-[#85c88a] border-[#65b06b] text-white'; 
+default: return 'bg-gray-200';
+}
+};
+
+const ResultScreen = ({ title, icon, buttonColor, buttonBorder }) => (
+<div className="flex flex-col items-center justify-center min-h-screen bg-[#345d48] p-4">
+<div className="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-b-8 border-gray-200">
+{icon}
+<h2 className="text-3xl font-bold text-gray-800 mb-6">{title}</h2>
+
+<div className="flex justify-center space-x-8 mb-8">
+<div className="flex flex-col items-center">
+<div className="bg-green-100 p-3 rounded-full mb-2">
+<CheckCircle className="w-8 h-8 text-green-600" />
+</div>
+<span className="text-2xl font-bold text-gray-800">{stats.correct}</span>
+<span className="text-sm text-gray-500 font-bold">Doğru</span>
+</div>
+<div className="flex flex-col items-center">
+<div className="bg-red-100 p-3 rounded-full mb-2">
+<XCircle className="w-8 h-8 text-red-600" />
+</div>
+<span className="text-2xl font-bold text-gray-800">{stats.wrong}</span>
+<span className="text-sm text-gray-500 font-bold">Yanlış</span>
+</div>
+</div>
+
+<button 
+onClick={restartGame}
+className={`w-full py-4 ${buttonColor} hover:opacity-90 text-white rounded-2xl font-bold text-xl transition-transform active:scale-95 border-b-4 ${buttonBorder} flex items-center justify-center gap-2`}
+>
+<RefreshCw className="w-6 h-6" />
+Başa Dön
+</button>
+</div>
+</div>
+);
+
+if (gameState === 'lost') {
+return <ResultScreen 
+title="Oyun Bitti!" 
+icon={<Frown className="w-20 h-20 text-[#ef7b7b] mx-auto mb-4" />}
+buttonColor="bg-[#6cbbf7]"
+buttonBorder="border-[#4fa3e3]"
+/>;
+}
+
+if (gameState === 'won') {
+return <ResultScreen 
+title="Tebrikler!" 
+icon={<Trophy className="w-20 h-20 text-[#ffce47] mx-auto mb-4" />}
+buttonColor="bg-[#85c88a]"
+buttonBorder="border-[#65b06b]"
+/>;
+}
+
+const currentQ = questions[currentQuestionIndex];
+
+const renderQuestionContent = () => {
+switch (currentQ.type) {
+case 'sentence-replace':
+return (
+<React.Fragment>
+<div className="mb-2">
+<FileText className="w-8 h-8 text-gray-400 mx-auto opacity-50" />
+</div>
+<h2 className="text-2xl font-bold text-gray-700 leading-relaxed">
+"{currentQ.sentence} <span className="text-[#4b8add] underline decoration-4 decoration-[#4b8add]/30">{currentQ.highlight}</span> {currentQ.suffix}"
+</h2>
+</React.Fragment>
+);
+case 'pair-match':
+return (
+<React.Fragment>
+<div className="mb-2">
+<LinkIcon className="w-8 h-8 text-gray-400 mx-auto opacity-50" />
+</div>
+<h2 className="text-2xl font-bold text-gray-700 leading-relaxed">
+Soru {currentQuestionIndex + 1}
+</h2>
+</React.Fragment>
+);
+case 'direct':
+return (
+<React.Fragment>
+<div className="mb-2">
+<HelpCircle className="w-8 h-8 text-gray-400 mx-auto opacity-50" />
+</div>
+<div className="bg-white px-6 py-2 rounded-xl inline-block mb-2 border-2 border-gray-100">
+<h2 className="text-3xl font-extrabold text-[#4b8add] tracking-wider">
+{currentQ.mainWord}
+</h2>
+</div>
+</React.Fragment>
+);
+case 'find-in-sentence':
+return (
+<React.Fragment>
+<div className="mb-2">
+<Search className="w-8 h-8 text-gray-400 mx-auto opacity-50" />
+</div>
+<h2 className="text-2xl font-bold text-gray-700 leading-relaxed">
+Aranan Kelime: <span className="text-[#ef7b7b]">{currentQ.targetWord}</span>
+</h2>
+</React.Fragment>
+);
+default:
+return null;
+}
+};
+
+return (
+<div className="flex flex-col items-center justify-center min-h-screen bg-[#345d48] font-['Quicksand'] overflow-hidden relative selection:bg-none">
+
+<div className="absolute inset-0 opacity-10 pointer-events-none" 
+style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
+</div>
+
+<div className="w-full max-w-md px-4 z-10">
+
+<div className="flex justify-between items-center mb-6">
+<div className="flex space-x-1">
+{[...Array(4)].map((_, i) => (
+<Heart 
+key={i} 
+fill={i < lives ? "#ef4444" : "#1f3a2d"} 
+color={i < lives ? "#ef4444" : "#1f3a2d"} 
+className={`w-8 h-8 transition-all duration-300 ${i < lives ? 'scale-100' : 'scale-90 opacity-50'}`}
+/>
+))}
+</div>
+<div className="text-white font-bold text-xl bg-[#00000033] px-4 py-1 rounded-full backdrop-blur-sm">
+Soru {currentQuestionIndex + 1}/{questions.length}
+</div>
+</div>
+
+<div className="relative mb-6">
+<div className={`bg-[#f0f0f0] rounded-3xl p-6 text-center shadow-[0_8px_0_rgba(0,0,0,0.1)] border-4 border-white min-h-[200px] flex flex-col justify-center items-center transition-all duration-300 transform ${feedback === 'wrong' ? 'shake-animation' : ''}`}>
+{renderQuestionContent()}
+<p className="text-gray-600 mt-4 font-bold text-lg border-t border-gray-300 pt-3 w-full">
+{currentQ.question}
+</p>
+</div>
+
+{feedback && (
+<div className="absolute inset-0 flex items-center justify-center z-20 rounded-3xl bg-black/10 backdrop-blur-[2px]">
+<div className={`text-4xl md:text-5xl font-bold px-6 py-3 rounded-xl shadow-xl transform scale-110 animate-bounce ${
+feedback === 'correct' 
+? 'bg-green-500 text-white rotate-[-5deg]' 
+: 'bg-red-500 text-white rotate-[5deg]'
+}`}>
+{feedback === 'correct' ? 'DOĞRU!' : 'YANLIŞ!'}
+</div>
+</div>
+)}
+</div>
+
+<div className="space-y-3">
+{shuffledOptions.map((option, index) => (
+<button
+key={index}
+onClick={() => handleAnswer(option)}
+className={`w-full py-4 px-4 rounded-2xl text-lg md:text-xl font-bold shadow-lg transition-all duration-150 transform active:scale-95 active:translate-y-1 border-b-[6px] flex items-center justify-center text-center leading-tight min-h-[70px]
+${getButtonColor(index)}
+${feedback === 'correct' && option === currentQ.correct ? 'ring-4 ring-white ring-offset-4 ring-offset-[#345d48] scale-105' : ''}
+${feedback === 'wrong' && option !== currentQ.correct ? 'opacity-50' : ''}
+font-['Quicksand']
+`}
+>
+{option}
+</button>
+))}
+</div>
+
+</div>
+</div>
+);
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<SynonymQuiz />);
+</script>
+</body>
+</html>
